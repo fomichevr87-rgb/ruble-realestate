@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Личный брокер премиум-недвижимости Дубая. Buyer's agent с прямым доступом к pre-launch проектам Emaar, Damac, Sobha. 200+ закрытых сделок, $80M+ оборот.">
+<meta name="theme-color" content="#fafaf7">
+<meta property="og:title" content="Roman Fomichev — Private Real Estate Broker in Dubai">
+<meta property="og:description" content="Личный брокер премиум-недвижимости Дубая. Buyer's agent на вашей стороне.">
+<meta property="og:type" content="website">
+<title>Roman Fomichev — Private Real Estate Broker in Dubai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic,latin">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --bg-alt: #f5f1ea;
+    --bg-deep: #efe9dd;
+    --fg: #1a1a1a;
+    --fg-soft: #2a2a2a;
+    --fg-muted: #666666;
+    --accent: #b8945f;
+    --accent-dark: #8c6f47;
+    --border: #e5e0d5;
+    --border-soft: #ece7dc;
+    --success: #4a7c59;
+    --danger: #c0392b;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --container: 1400px;
+    --pad-x: clamp(20px, 4vw, 48px);
+    --section-y: clamp(64px, 10vw, 128px);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--fg);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  input, textarea, select { font: inherit; color: inherit; }
+
+  ::selection { background: var(--fg); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .container { max-width: var(--container); margin: 0 auto; padding: 0 var(--pad-x); }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    display: inline-block;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+  }
+  h1 em, h2 em, h3 em { font-style: italic; font-weight: 400; }
+
+  /* ============================ NAV ============================ */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 0;
+    background: rgba(250,250,247,0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid transparent;
+    transition: padding 0.3s var(--ease-out), border-color 0.3s, background 0.3s;
+  }
+  .nav.scrolled {
+    padding: 12px 0;
+    background: rgba(250,250,247,0.88);
+    border-bottom-color: var(--border);
+  }
+  .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1;
+    display: inline-flex; align-items: baseline; gap: 6px;
+    letter-spacing: -0.01em;
+  }
+  .logo em { font-style: italic; font-size: 13px; color: var(--fg-muted); font-weight: 400; }
+  .nav__menu { display: flex; align-items: center; gap: 32px; }
+  .nav__menu a { font-size: 14px; transition: color 0.2s; }
+  .nav__menu a:hover { color: var(--fg-muted); }
+  .nav__cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 18px;
+    border: 1.5px solid var(--accent);
+    border-radius: 100px;
+    font-size: 14px; font-weight: 500;
+    color: var(--accent);
+    transition: background 0.25s, color 0.25s, transform 0.25s;
+  }
+  .nav__cta:hover { background: var(--accent); color: var(--bg); transform: translateY(-1px); }
+  .nav__cta svg { width: 16px; height: 16px; }
+  .burger {
+    display: none;
+    width: 40px; height: 40px;
+    flex-direction: column; justify-content: center; align-items: center;
+    gap: 5px;
+  }
+  .burger span { display: block; width: 22px; height: 1.5px; background: var(--fg); transition: transform 0.3s, opacity 0.3s; }
+  .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
+  .nav__mobile {
+    display: none;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.35s var(--ease-out);
+    border-top: 1px solid transparent;
+  }
+  .nav__mobile.open { max-height: 480px; border-top-color: var(--border); }
+  .nav__mobile-inner { padding: 12px 0 24px; display: flex; flex-direction: column; }
+  .nav__mobile a:not(.nav__cta) { padding: 14px 0; border-bottom: 1px solid var(--border-soft); font-size: 16px; }
+  .nav__mobile .nav__cta { margin-top: 16px; align-self: flex-start; }
+
+  /* ============================ HERO ============================ */
+  .hero {
+    padding: 140px 0 var(--section-y);
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 30%, var(--bg) 0%, var(--bg-alt) 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(40px, 6vw, 80px);
+    align-items: center;
+    min-height: 80vh;
+  }
+  .hero__copy .eyebrow { margin-bottom: 24px; animation: fadeUp .8s .1s both; }
+  .hero__title {
+    font-size: clamp(40px, 6vw, 88px);
+    line-height: 1.05;
+    margin-bottom: 28px;
+    max-width: 14ch;
+    animation: fadeUp .8s .2s both;
+  }
+  .hero__sub {
+    font-size: clamp(16px, 1.4vw, 19px);
+    color: var(--fg-muted);
+    line-height: 1.6;
+    max-width: 56ch;
+    margin-bottom: 36px;
+    animation: fadeUp .8s .35s both;
+  }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; animation: fadeUp .8s .5s both; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 28px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: transform 0.25s, background 0.25s, color 0.25s, border-color 0.25s;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn .arrow { display: inline-block; transition: transform 0.25s; }
+  .btn:hover .arrow { transform: translateX(4px); }
+  .btn--primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .btn--primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn--ghost { color: var(--fg); border-color: var(--border); }
+  .btn--ghost:hover { border-color: var(--fg); }
+  .btn--gold { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .btn--gold:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+  .trust-badges { display: flex; flex-wrap: wrap; gap: 18px 28px; margin-bottom: 40px; animation: fadeUp .8s .6s both; }
+  .trust-badges li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--fg-muted); }
+  .trust-badges svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+
+  .metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; padding-top: 32px; border-top: 1px solid var(--border); max-width: 540px; animation: fadeUp .8s .75s both; }
+  .metrics dt { font-family: var(--serif); font-size: clamp(28px, 3vw, 42px); line-height: 1; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .metrics dd { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--fg-muted); font-weight: 500; }
+
+  .hero__visual { position: relative; aspect-ratio: 4/5; max-width: 480px; justify-self: end; width: 100%; animation: fadeIn 1.2s .3s both; }
+  .hero__visual img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+  .corner { position: absolute; width: 32px; height: 32px; border: 1px solid var(--fg); pointer-events: none; }
+  .corner--tl { top: 0; left: 0; border-right: none; border-bottom: none; }
+  .corner--br { bottom: 0; right: 0; border-left: none; border-top: none; }
+  .hero__caption { position: absolute; bottom: -36px; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 13px; color: var(--fg-muted); }
+  .hero__caption span:first-child { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--fg); }
+
+  /* ============================ SECTION ============================ */
+  .section { padding: var(--section-y) 0; border-top: 1px solid var(--border); }
+  .section--alt { background: var(--bg-alt); }
+  .section__head { max-width: 760px; margin-bottom: clamp(40px, 5vw, 72px); }
+  .section__head .eyebrow { margin-bottom: 18px; }
+  .section__head h2 { font-size: clamp(32px, 4vw, 56px); margin-bottom: 24px; }
+  .section__head p { font-size: clamp(16px, 1.3vw, 18px); color: var(--fg-muted); max-width: 560px; line-height: 1.65; }
+
+  /* ============================ COMPARISON ============================ */
+  .comparison__table {
+    width: 100%; border-collapse: collapse; border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .comparison__table th, .comparison__table td { padding: 22px 24px; text-align: left; vertical-align: middle; }
+  .comparison__table thead th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--fg-muted); font-weight: 500; border-bottom: 1px solid var(--border); }
+  .comparison__table thead th:nth-child(3) { color: var(--accent); }
+  .comparison__table tbody tr { border-top: 1px solid var(--border); }
+  .comparison__table tbody th { width: 200px; font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--fg); }
+  .comparison__table td:nth-child(2) { color: var(--fg-muted); border-left: 1px solid var(--border); }
+  .comparison__table td:nth-child(3) { background: rgba(184,148,95,0.06); border-left: 1px solid var(--border); color: var(--fg); }
+  .comparison__cards { display: none; }
+  .comparison__pullquote {
+    margin-top: clamp(40px, 6vw, 72px);
+    max-width: 820px;
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(22px, 3vw, 38px);
+    line-height: 1.3;
+  }
+
+  /* ============================ ABOUT ============================ */
+  .about__grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 80px); align-items: start; }
+  .about__visual { position: relative; aspect-ratio: 3/4; max-width: 460px; }
+  .about__visual img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+  .about__visual .corner--tl { top: 0; left: auto; right: 0; border-left: 1px solid var(--fg); border-right: none; }
+  .about__visual .corner--tr { top: 0; right: 0; border-top: 1px solid var(--fg); border-right: 1px solid var(--fg); }
+  .about__visual .corner--bl { bottom: 0; left: 0; border-bottom: 1px solid var(--fg); border-left: 1px solid var(--fg); }
+  .about__visual .corner { width: 32px; height: 32px; border: none; }
+  .about__visual .corner--tr { border-top: 1px solid var(--fg); border-right: 1px solid var(--fg); }
+  .about__visual .corner--bl { border-bottom: 1px solid var(--fg); border-left: 1px solid var(--fg); }
+  .about__head { margin-bottom: 32px; }
+  .about__head h2 { font-size: clamp(32px, 4vw, 52px); }
+  .about__body p { color: var(--fg-soft); font-size: clamp(16px, 1.2vw, 18px); margin-bottom: 20px; line-height: 1.7; }
+  .about__body p .accent { font-style: italic; color: var(--accent-dark); font-family: var(--serif); }
+  .about__sign { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .about__sign-name { font-family: var(--serif); font-style: italic; font-size: 22px; }
+  .about__sign-role { font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--fg-muted); margin-top: 4px; }
+
+  /* ============================ SERVICES ============================ */
+  .services__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .service-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 40px;
+    display: flex; flex-direction: column;
+    transition: transform 0.35s var(--ease-out), border-color 0.35s, box-shadow 0.35s;
+  }
+  .service-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 24px 48px -24px rgba(184,148,95,0.25); }
+  .service-card__num { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--accent); margin-bottom: 36px; }
+  .service-card h3 { font-size: clamp(22px, 2.2vw, 30px); margin-bottom: 14px; line-height: 1.15; }
+  .service-card__lead { color: var(--fg-muted); margin-bottom: 22px; font-size: 15px; line-height: 1.65; }
+  .service-card__bullets { list-style: none; margin-bottom: 24px; }
+  .service-card__bullets li { display: flex; gap: 10px; padding: 6px 0; font-size: 14.5px; line-height: 1.55; }
+  .service-card__bullets li svg { width: 14px; height: 14px; color: var(--accent); flex-shrink: 0; margin-top: 5px; }
+  .service-card__meta { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--border); font-size: 13px; color: var(--fg-muted); }
+
+  /* ============================ TRUST ============================ */
+  .trust__cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); margin-bottom: clamp(40px, 5vw, 64px); }
+  .trust__group p.eyebrow { margin-bottom: 18px; }
+  .trust__list { list-style: none; }
+  .trust__list li { padding: 8px 0; font-size: 15px; }
+  .trust__list a { display: inline-flex; align-items: center; gap: 8px; transition: color 0.2s; }
+  .trust__list a:hover { color: var(--accent); }
+  .trust__list svg { width: 14px; height: 14px; }
+  .partners { margin-bottom: clamp(40px, 5vw, 64px); }
+  .partners ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 32px; align-items: center; }
+  .partners li { font-family: var(--serif); font-size: clamp(20px, 2vw, 28px); color: var(--fg-muted); transition: color 0.3s; letter-spacing: 0.02em; text-align: left; }
+  .partners li:hover { color: var(--accent); }
+  .guarantees { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 820px; }
+  .guarantees li { display: flex; gap: 12px; padding: 4px 0; font-size: 15.5px; line-height: 1.55; }
+  .guarantees li svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; margin-top: 5px; }
+
+  /* ============================ PORTFOLIO ============================ */
+  .portfolio__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .case {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s;
+  }
+  .case:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px rgba(0,0,0,0.12); }
+  .case__media { position: relative; aspect-ratio: 4/3; overflow: hidden; background: var(--bg-alt); }
+  .case__media svg { width: 100%; height: 100%; }
+  .case__badge { position: absolute; top: 14px; left: 14px; background: rgba(250,250,247,0.94); padding: 6px 12px; border-radius: 100px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 500; backdrop-filter: blur(6px); }
+  .case__body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .case__title { font-family: var(--serif); font-size: 22px; line-height: 1.2; margin-bottom: 6px; }
+  .case__specs { font-size: 13px; color: var(--fg-muted); margin-bottom: 14px; }
+  .case__desc { font-size: 14.5px; line-height: 1.6; flex: 1; }
+  .case__foot { display: flex; justify-content: space-between; align-items: baseline; padding-top: 18px; margin-top: 18px; border-top: 1px solid var(--border); }
+  .case__price { font-family: var(--serif); font-size: 19px; }
+  .case__year { font-size: 13px; color: var(--fg-muted); }
+
+  /* ============================ LEAD MAGNET ============================ */
+  .lead__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 72px); align-items: start; }
+  .lead__head h2 { font-size: clamp(30px, 4vw, 48px); margin-bottom: 22px; }
+  .lead__head p { color: var(--fg-muted); font-size: 17px; line-height: 1.6; max-width: 540px; margin-bottom: 28px; }
+  .lead__bullets { list-style: none; }
+  .lead__bullets li { display: flex; gap: 12px; padding: 8px 0; font-size: 15.5px; line-height: 1.55; }
+  .lead__bullets li svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; margin-top: 5px; }
+  .lead__form {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: clamp(28px, 4vw, 44px);
+  }
+  .lead__form .eyebrow { margin-bottom: 18px; }
+  .field { margin-bottom: 22px; }
+  .field label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--fg-muted); font-weight: 500; margin-bottom: 8px; }
+  .field input, .field textarea, .field select {
+    width: 100%; background: transparent;
+    border: none; border-bottom: 1px solid var(--border);
+    padding: 8px 0; font-size: 15px;
+    transition: border-color 0.2s;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-bottom-color: var(--fg); }
+  .field input::placeholder { color: rgba(102,102,102,0.45); }
+  .lead__hint { margin-top: 14px; font-size: 12px; color: var(--fg-muted); text-align: center; line-height: 1.5; }
+
+  .lead__form-success {
+    text-align: center;
+    padding: 24px 0;
+  }
+  .lead__form-success svg { color: var(--accent); margin: 0 auto 18px; width: 36px; height: 36px; }
+  .lead__form-success p:first-of-type { font-family: var(--serif); font-size: 26px; margin-bottom: 12px; }
+  .lead__form-success p:last-of-type { color: var(--fg-muted); font-size: 14.5px; line-height: 1.6; }
+
+  /* ============================ CONTACT ============================ */
+  .contact__grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 5vw, 72px); align-items: start; }
+  .contact__head h2 { font-size: clamp(32px, 4vw, 52px); margin-bottom: 22px; }
+  .contact__head p { color: var(--fg-muted); font-size: 17px; line-height: 1.6; max-width: 480px; margin-bottom: 36px; }
+  .contact__rows { list-style: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+  .contact__rows li { border-bottom: 1px solid var(--border); }
+  .contact__rows li:last-child { border-bottom: none; }
+  .contact__row { display: grid; grid-template-columns: 36px 100px 1fr; gap: 14px; align-items: center; padding: 16px 0; transition: color 0.2s; }
+  .contact__row:hover { color: var(--accent); }
+  .contact__row svg { width: 18px; height: 18px; color: var(--fg-muted); }
+  .contact__row dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--fg-muted); font-weight: 500; }
+  .contact__row dd { font-size: 15px; }
+  .contact__map { aspect-ratio: 16/10; border: 1px solid var(--border); overflow: hidden; }
+  .contact__map iframe { width: 100%; height: 100%; border: none; }
+
+  /* multi-step form */
+  .msform {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: clamp(28px, 4vw, 44px);
+  }
+  .progress { margin-bottom: 32px; }
+  .progress__row { display: flex; justify-content: space-between; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--fg-muted); font-weight: 500; margin-bottom: 12px; }
+  .progress__bar { height: 1px; background: var(--border); position: relative; overflow: hidden; }
+  .progress__fill { position: absolute; inset: 0 auto 0 0; background: var(--fg); transition: width 0.5s var(--ease-out); width: 25%; }
+  .step { display: none; }
+  .step.active { display: block; }
+  .step legend { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 34px); margin-bottom: 24px; line-height: 1.15; }
+  .step legend em { font-style: italic; }
+  .radio-card { display: block; padding: 16px 18px; border: 1px solid var(--border); margin-bottom: 8px; cursor: pointer; transition: border-color 0.2s, background 0.2s; background: var(--bg); }
+  .radio-card:hover { border-color: var(--fg-muted); }
+  .radio-card.checked { border-color: var(--fg); background: var(--bg-alt); }
+  .radio-card input { position: absolute; opacity: 0; pointer-events: none; }
+  .radio-card__inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px; }
+  .radio-card__dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--border); flex-shrink: 0; transition: background 0.2s, border-color 0.2s; }
+  .radio-card.checked .radio-card__dot { background: var(--fg); border-color: var(--fg); }
+
+  .toggle-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .toggle-btn {
+    padding: 8px 16px; border-radius: 100px; border: 1px solid var(--border);
+    font-size: 13px; font-weight: 500; transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .toggle-btn.active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+  .checkbox-row { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.55; cursor: pointer; }
+  .checkbox-row input { margin-top: 4px; accent-color: var(--accent); flex-shrink: 0; }
+  .checkbox-row span { color: var(--fg-muted); }
+
+  .step__error { color: var(--danger); font-size: 13px; margin-top: 8px; }
+  .step__nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+  .step__nav .btn-back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .step__nav .btn-back:disabled { opacity: 0.3; cursor: not-allowed; }
+  .step__nav .btn-back:not(:disabled):hover { color: var(--accent); }
+
+  .step__success { text-align: center; padding: 20px 0 8px; }
+  .step__success svg { color: var(--accent); margin: 0 auto 18px; width: 44px; height: 44px; }
+  .step__success h3 { font-family: var(--serif); font-size: 28px; margin-bottom: 14px; font-weight: 400; }
+  .step__success p { color: var(--fg-muted); font-size: 15px; line-height: 1.6; max-width: 400px; margin: 0 auto; }
+  .step__success a { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+  .step__success a:hover { color: var(--accent); }
+
+  /* honeypot — hidden from users + bots-trap */
+  .honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* ============================ FOOTER ============================ */
+  .footer { background: var(--bg-alt); border-top: 1px solid var(--border); padding: clamp(48px, 6vw, 72px) 0; }
+  .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1.4fr; gap: clamp(32px, 4vw, 56px); margin-bottom: 48px; }
+  .footer__brand p { font-size: 14px; color: var(--fg-muted); max-width: 28ch; margin-top: 16px; line-height: 1.6; }
+  .footer__col p.eyebrow { margin-bottom: 18px; }
+  .footer__col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer__col li a { font-size: 14px; transition: color 0.2s; }
+  .footer__col li a:hover { color: var(--accent); }
+  .footer__socials { display: flex; gap: 10px; margin-top: 20px; }
+  .footer__socials a {
+    width: 38px; height: 38px;
+    border-radius: 100px; border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: color 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .footer__socials a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+  .footer__socials svg { width: 15px; height: 15px; }
+  .footer__bottom { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 12px; color: var(--fg-muted); }
+  .footer__bottom a:hover { color: var(--fg); }
+
+  /* ============================ STICKY WA ============================ */
+  .sticky-wa {
+    position: fixed; bottom: 20px; right: 20px; z-index: 50;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    display: none;
+    align-items: center; justify-content: center;
+    box-shadow: 0 12px 28px -8px rgba(37,211,102,0.55);
+    transition: transform 0.2s;
+  }
+  .sticky-wa:hover { transform: scale(1.06); }
+  .sticky-wa svg { width: 28px; height: 28px; }
+
+  /* ============================ REVEAL ============================ */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ============================ RESPONSIVE ============================ */
+  @media (max-width: 1024px) {
+    .hero__grid { grid-template-columns: 1fr; gap: 48px; min-height: auto; padding-top: 0; }
+    .hero__visual { order: -1; max-width: 380px; margin: 0 auto; }
+    .about__grid { grid-template-columns: 1fr; }
+    .about__visual { max-width: 380px; margin: 0 auto; }
+    .services__grid { grid-template-columns: 1fr; }
+    .trust__cols { grid-template-columns: 1fr; gap: 32px; }
+    .partners ul { grid-template-columns: repeat(3, 1fr); }
+    .portfolio__grid { grid-template-columns: repeat(2, 1fr); }
+    .lead__grid { grid-template-columns: 1fr; }
+    .contact__grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 740px) {
+    .nav__menu, .nav__cta { display: none; }
+    .nav__menu.desktop { display: none; }
+    .burger { display: flex; }
+    .nav__mobile { display: block; }
+
+    .hero { padding-top: 110px; }
+    .hero__title { font-size: 38px; }
+    .hero__sub { font-size: 16px; }
+    .metrics { grid-template-columns: 1fr; gap: 18px; max-width: none; }
+    .metrics dt { font-size: 30px; }
+
+    .comparison__table { display: none; }
+    .comparison__cards { display: flex; flex-direction: column; gap: 12px; }
+    .compare-card { background: var(--bg); border: 1px solid var(--border); padding: 20px; }
+    .compare-card__label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--fg); font-weight: 500; margin-bottom: 14px; }
+    .compare-card__row { padding: 12px 0; }
+    .compare-card__row + .compare-card__row { border-top: 1px solid var(--border); }
+    .compare-card__title { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--fg-muted); margin-bottom: 4px; font-weight: 500; }
+    .compare-card__title.gold { color: var(--accent); }
+    .compare-card__value { font-size: 14.5px; line-height: 1.5; }
+
+    .partners ul { grid-template-columns: repeat(2, 1fr); }
+    .portfolio__grid { grid-template-columns: 1fr; }
+    .guarantees { grid-template-columns: 1fr; }
+
+    .footer__grid { grid-template-columns: 1fr; gap: 32px; }
+    .contact__row { grid-template-columns: 28px 80px 1fr; gap: 10px; }
+
+    .sticky-wa { display: inline-flex; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#top" class="logo" aria-label="Ruble Real Estate">
+      <span>Ruble</span><em>Real Estate</em>
+    </a>
+    <nav class="nav__menu desktop" aria-label="Главная навигация">
+      <a href="#about">О себе</a>
+      <a href="#services">Услуги</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a href="https://wa.me/971585750067?text=Здравствуйте%2C%20Роман.%20Хочу%20обсудить%20покупку%20недвижимости%20в%20Дубае." target="_blank" rel="noopener" class="nav__cta desktop">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.16c-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.59-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01s-.52.07-.79.37c-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.17 6.45 6.6 2.02 12.05 2.02c2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.43 9.88-9.88 9.88M20.46 3.49A11.81 11.81 0 0 0 12.05.06C5.5.06.16 5.4.16 11.95c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.49-8.42"/></svg>
+      WhatsApp
+    </a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="navMobile">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="nav__mobile" id="navMobile">
+    <div class="container nav__mobile-inner">
+      <a href="#about">О себе</a>
+      <a href="#services">Услуги</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#contact">Контакты</a>
+      <a href="https://wa.me/971585750067" target="_blank" rel="noopener" class="nav__cta">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.16c-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.59-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01s-.52.07-.79.37c-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.17 6.45 6.6 2.02 12.05 2.02c2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.43 9.88-9.88 9.88M20.46 3.49A11.81 11.81 0 0 0 12.05.06C5.5.06.16 5.4.16 11.95c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.49-8.42"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <span class="eyebrow">Dubai · Private Brokerage</span>
+      <h1 class="hero__title">Личный брокер премиум-<em>недвижимости</em> Дубая</h1>
+      <p class="hero__sub">Buyer's agent на вашей стороне. Прямой доступ к pre-launch ценам Emaar, Damac, Sobha, Nakheel — без посредников и накруток. Конфиденциальные сделки от $1M.</p>
+      <div class="hero__actions">
+        <a href="#contact" class="btn btn--primary">Запросить подборку <span class="arrow">→</span></a>
+        <a href="#lead-magnet" class="btn btn--ghost">Скачать каталог Q2 2026</a>
+      </div>
+      <ul class="trust-badges" aria-label="Лицензии и гарантии">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>RERA BRN #XXXXX</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>DLD Registered</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Ответ за 30 минут</li>
+      </ul>
+      <dl class="metrics">
+        <div><dt>7+</dt><dd>лет на рынке</dd></div>
+        <div><dt>200+</dt><dd>закрытых сделок</dd></div>
+        <div><dt>$80M+</dt><dd>оборот</dd></div>
+      </dl>
+    </div>
+    <div class="hero__visual">
+      <span class="corner corner--tl" aria-hidden="true"></span>
+      <span class="corner corner--br" aria-hidden="true"></span>
+      <img src="roman.jpg" alt="Роман Фомичёв — private real estate broker в Дубае" width="533" height="800">
+    </div>
+  </div>
+</section>
+
+<!-- ============================ COMPARISON ============================ -->
+<section class="section">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Сравнение</span>
+      <h2>Почему <em>private broker</em>, а не большое агентство</h2>
+      <p>Я закрываю 5–7 сделок одновременно — не 50. Каждый клиент получает прямой WhatsApp со мной, а не с менеджером.</p>
+    </div>
+
+    <table class="comparison__table reveal">
+      <thead>
+        <tr>
+          <th>Параметр</th>
+          <th>Большое агентство</th>
+          <th>Roman Fomichev</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Контакт</th><td>Менеджер → ассистент → брокер</td><td>Лично Роман на WhatsApp</td></tr>
+        <tr><th scope="row">Чьи интересы</th><td>Комиссия от застройщика</td><td>Buyer's agent на вашей стороне</td></tr>
+        <tr><th scope="row">Загрузка</th><td>50–100 клиентов в работе</td><td>5–7 одновременных сделок</td></tr>
+        <tr><th scope="row">Скорость ответа</th><td>24–48 часов</td><td>До 30 минут в рабочее время</td></tr>
+        <tr><th scope="row">Конфиденциальность</th><td>Десятки сотрудников видят запросы</td><td>NDA + off-market доступ</td></tr>
+        <tr><th scope="row">Объекты</th><td>Только из портфеля агентства</td><td>Любой объект на рынке + off-market</td></tr>
+        <tr><th scope="row">После сделки</th><td>Передают в отдел сопровождения</td><td>Тот же контакт на годы</td></tr>
+      </tbody>
+    </table>
+
+    <div class="comparison__cards" id="compareCards"></div>
+
+    <blockquote class="comparison__pullquote reveal">
+      «Большие агентства продают то, что есть в портфеле. Я подбираю то, что нужно вам.»
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============================ ABOUT ============================ -->
+<section class="section section--alt" id="about">
+  <div class="container about__grid">
+    <div class="about__visual reveal">
+      <span class="corner corner--tr" aria-hidden="true"></span>
+      <span class="corner corner--bl" aria-hidden="true"></span>
+      <img src="roman.jpg" alt="Роман Фомичёв, founder Ruble Real Estate" width="533" height="800">
+    </div>
+    <div class="about__body reveal">
+      <div class="about__head">
+        <span class="eyebrow">О себе</span>
+        <h2>Почему ко мне <em>приходят</em> на третью сделку</h2>
+      </div>
+      <p>Семь лет в премиальной недвижимости — четыре года в Дубае, до этого Москва. За это время закрыл 200+ сделок: от апартаментов в Marina за $850K до вилл в Emirates Hills за $6M+ и retail на Business Bay.</p>
+      <p>Я работаю иначе, чем большие агентства. У меня одновременно 5–7 клиентов в активной работе — не 50. Это значит, что вы получаете прямой контакт со мной с первого звонка до получения ключей и после. Не с менеджером, не с ассистентом.</p>
+      <p>Главное отличие — я <span class="accent">buyer's agent</span>. Не работаю на застройщика. Знаю, в каких pre-launch офферах реальные скидки, а где маркетинговый шум. Знаю, какие layouts продаются на вторичке быстро, а какие зависают. Знаю off-market сделки, которые не появляются на Property Finder.</p>
+      <p>Веду сделки на трёх языках — русский, английский, арабский. 60% моих новых клиентов приходят по рекомендации старых. Это и есть метрика, которой я доверяю больше всего.</p>
+      <div class="about__sign">
+        <div class="about__sign-name">— Роман Фомичёв</div>
+        <div class="about__sign-role">Founder, Ruble Real Estate L.L.C</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SERVICES ============================ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Услуги</span>
+      <h2>Что <em>я делаю</em></h2>
+      <p>Полный цикл сопровождения сделок с премиальной недвижимостью в Дубае</p>
+    </div>
+    <div class="services__grid">
+      <article class="service-card reveal">
+        <div class="service-card__num">01 /</div>
+        <h3>Off-plan инвестиции</h3>
+        <p class="service-card__lead">Прямой доступ к pre-launch ценам Emaar, Damac, Sobha, Nakheel, Meraas, Ellington. Получаю каталог проектов за 7–14 дней до публичного запуска — на этом этапе доступны лучшие layouts и payment plans до 60/40.</p>
+        <ul class="service-card__bullets">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Проверка финансовой устойчивости застройщика и истории завершения проектов</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Расчёт реального ROI с учётом service charges, DLD fee, налогов на rental income</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Стратегия выхода: flip до handover, держать под аренду</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Оформление SPA, регистрация в DLD, получение Oqood</span></li>
+        </ul>
+        <p class="service-card__meta">Средний чек: $500K – $3M  ·  Срок до подписания SPA: 3–10 дней</p>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-card__num">02 /</div>
+        <h3>Готовая (вторичная) недвижимость</h3>
+        <p class="service-card__lead">Готовые виллы, апартаменты, пентхаусы — для жизни или быстрого старта rental income.</p>
+        <ul class="service-card__bullets">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Title deed check, проверка mortgage / liens / service charges debts</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Физическая инспекция объекта с независимым inspector</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Переговоры с listing agent: обычно снижение цены 3–12% от asking</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Сопровождение mortgage для нерезидента (если нужно)</span></li>
+        </ul>
+        <p class="service-card__meta">Средний чек: $1M – $8M  ·  Срок сделки: 4–8 недель</p>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-card__num">03 /</div>
+        <h3>Аренда премиум-класса</h3>
+        <p class="service-card__lead">Долгосрочная аренда вилл и апартаментов от $10K/месяц.</p>
+        <ul class="service-card__bullets">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Подбор объекта под лайфстайл (школы, спортзал, marina access, beach club)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Проверка собственника и юридической чистоты</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Ejari registration, DEWA setup, Salik account</span></li>
+        </ul>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-card__num">04 /</div>
+        <h3>Коммерческая недвижимость</h3>
+        <p class="service-card__lead">Офисы, retail, F&amp;B helpings, гостиничные апартаменты.</p>
+        <ul class="service-card__bullets">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Анализ catchment area и пешеходного трафика для retail</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Расчёт NOI с учётом всех Opex и сервисных контрактов</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Налоговая структура для иностранных инвесторов: free zone vs mainland</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TRUST ============================ -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Доверие</span>
+      <h2>Лицензии, <em>партнёры</em>, гарантии</h2>
+    </div>
+
+    <div class="trust__cols">
+      <div class="trust__group reveal">
+        <p class="eyebrow">Лицензии</p>
+        <ul class="trust__list">
+          <li>RERA Broker BRN #XXXXX</li>
+          <li>DLD Registered Agent</li>
+          <li>Trade License #XXXXX</li>
+          <li>Ruble Real Estate L.L.C, Dubai Media City</li>
+        </ul>
+      </div>
+      <div class="trust__group reveal">
+        <p class="eyebrow">Профили на маркетплейсах</p>
+        <ul class="trust__list">
+          <li><a href="#" target="_blank" rel="noopener">Property Finder <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></li>
+          <li><a href="#" target="_blank" rel="noopener">Bayut <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></li>
+          <li><a href="#" target="_blank" rel="noopener">Dubizzle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/roman-fomichev-a88a33396/" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="partners reveal">
+      <p class="eyebrow" style="margin-bottom: 22px;">Партнёры-застройщики</p>
+      <ul>
+        <li>Emaar</li><li>Damac</li><li>Sobha</li><li>Nakheel</li>
+        <li>Meraas</li><li>Ellington</li><li>Select Group</li><li>Omniyat</li>
+      </ul>
+    </div>
+
+    <div class="reveal">
+      <p class="eyebrow" style="margin-bottom: 18px;">Гарантии</p>
+      <ul class="guarantees">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>NDA с первого обращения</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Прозрачная комиссия — 2% от продавца</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Возврат комиссии при скрытых дефектах в течение 30 дней</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>WhatsApp-ответ до 30 минут в рабочее время</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PORTFOLIO ============================ -->
+<section class="section" id="portfolio">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Портфолио</span>
+      <h2>Избранные <em>сделки</em></h2>
+      <p>Несколько проектов из недавних — для понимания диапазона задач, бюджета и форматов.</p>
+    </div>
+    <div class="portfolio__grid">
+      <article class="case reveal">
+        <div class="case__media">
+          <svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="450" fill="var(--bg-alt)"/>
+            <line x1="0" y1="360" x2="600" y2="360" stroke="var(--border)"/>
+            <path d="M0 360 L60 360 L60 290 L110 290 L110 240 L180 240 L180 310 L240 310 L240 220 L320 220 L320 160 L360 160 L360 270 L420 270 L420 210 L480 210 L480 300 L540 300 L540 270 L600 270 L600 360 Z" fill="var(--fg)"/>
+            <circle cx="300" cy="100" r="38" fill="none" stroke="var(--fg)" stroke-width="1"/>
+            <line x1="0" y1="380" x2="600" y2="380" stroke="var(--fg)" stroke-dasharray="2 5"/>
+          </svg>
+          <span class="case__badge">Sale</span>
+        </div>
+        <div class="case__body">
+          <h3 class="case__title">Penthouse, Palm Jumeirah</h3>
+          <p class="case__specs">5BR · 850 m²</p>
+          <p class="case__desc">Закрытая сделка с прямым доступом к застройщику, без посредников.</p>
+          <div class="case__foot"><span class="case__price">$4,800,000</span><span class="case__year">2025</span></div>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case__media">
+          <svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="450" fill="var(--bg-alt)"/>
+            <line x1="0" y1="360" x2="600" y2="360" stroke="var(--border)"/>
+            <path d="M100 360 L100 240 L220 150 L340 240 L340 360 Z" fill="var(--fg)"/>
+            <rect x="240" y="270" width="60" height="90" fill="var(--bg-alt)"/>
+            <rect x="140" y="270" width="50" height="50" fill="var(--bg-alt)"/>
+            <rect x="350" y="290" width="150" height="70" fill="var(--fg)"/>
+            <line x1="80" y1="360" x2="520" y2="360" stroke="var(--fg)" stroke-width="2"/>
+          </svg>
+          <span class="case__badge">Sale</span>
+        </div>
+        <div class="case__body">
+          <h3 class="case__title">Villa, Emirates Hills</h3>
+          <p class="case__specs">7BR · Montgomerie</p>
+          <p class="case__desc">Off-market сделка, переговоры 4 месяца.</p>
+          <div class="case__foot"><span class="case__price">$6,200,000</span><span class="case__year">2025</span></div>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case__media">
+          <svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="450" fill="var(--bg-alt)"/>
+            <path d="M240 410 L240 80 L300 50 L360 80 L360 410 Z" fill="var(--fg)"/>
+            <path d="M100 410 L100 200 L240 200 L240 410 Z" fill="var(--accent-dark)"/>
+            <path d="M360 410 L360 260 L480 260 L480 410 Z" fill="var(--accent-dark)"/>
+            <line x1="0" y1="410" x2="600" y2="410" stroke="var(--fg)"/>
+            <circle cx="300" cy="42" r="3" fill="var(--fg)"/>
+          </svg>
+          <span class="case__badge">Off-plan</span>
+        </div>
+        <div class="case__body">
+          <h3 class="case__title">Apartment, Downtown</h3>
+          <p class="case__specs">2BR · Burj Khalifa view</p>
+          <p class="case__desc">Pre-launch цена в проекте от Emaar.</p>
+          <div class="case__foot"><span class="case__price">$1,250,000</span><span class="case__year">2025</span></div>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case__media">
+          <svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="450" fill="var(--bg-alt)"/>
+            <path d="M80 360 L80 220 L300 130 L520 220 L520 360 Z" fill="var(--fg)"/>
+            <rect x="270" y="250" width="60" height="110" fill="var(--bg-alt)"/>
+            <rect x="150" y="250" width="45" height="45" fill="var(--bg-alt)"/>
+            <rect x="405" y="250" width="45" height="45" fill="var(--bg-alt)"/>
+            <line x1="40" y1="360" x2="560" y2="360" stroke="var(--fg)"/>
+          </svg>
+          <span class="case__badge">Resale</span>
+        </div>
+        <div class="case__body">
+          <h3 class="case__title">Villa, Dubai Hills</h3>
+          <p class="case__specs">5BR · Golf view</p>
+          <p class="case__desc">Сопровождение mortgage-схемы для иностранного покупателя.</p>
+          <div class="case__foot"><span class="case__price">$3,400,000</span><span class="case__year">2024</span></div>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case__media">
+          <svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="450" fill="var(--bg-alt)"/>
+            <rect x="60" y="150" width="480" height="240" fill="var(--fg)"/>
+            <rect x="120" y="270" width="90" height="120" fill="var(--bg-alt)"/>
+            <rect x="255" y="270" width="90" height="120" fill="var(--bg-alt)"/>
+            <rect x="390" y="270" width="90" height="120" fill="var(--bg-alt)"/>
+            <rect x="120" y="195" width="360" height="45" fill="var(--accent-dark)"/>
+            <line x1="20" y1="390" x2="580" y2="390" stroke="var(--fg)"/>
+          </svg>
+          <span class="case__badge">Commercial</span>
+        </div>
+        <div class="case__body">
+          <h3 class="case__title">Retail, Business Bay</h3>
+          <p class="case__specs">F&amp;B · Canal-front</p>
+          <p class="case__desc">Расчёт доходности с арендатором на 7 лет.</p>
+          <div class="case__foot"><span class="case__price">$2,100,000</span><span class="case__year">2024</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LEAD MAGNET ============================ -->
+<section class="section section--alt" id="lead-magnet">
+  <div class="container lead__grid">
+    <div class="lead__head reveal">
+      <span class="eyebrow">Off-plan каталог</span>
+      <h2>Off-plan каталог <em>Q2 2026</em></h2>
+      <p>12 проектов с прямыми pre-launch ценами от Emaar, Damac, Sobha и Nakheel. Личная подборка.</p>
+      <ul class="lead__bullets">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Реальные цены, по которым закрываются сделки сейчас</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Расчёт ROI с учётом всех скрытых расходов</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Личный комментарий по каждому проекту</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Payment plans до 60/40 и post-handover до 5 лет</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Бонус: чек-лист покупателя-нерезидента</span></li>
+      </ul>
+    </div>
+
+    <form class="lead__form reveal" id="catalogForm" name="catalog" method="POST" data-netlify="true" data-netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="catalog">
+      <div class="lead__form-active">
+        <p class="eyebrow">Получить каталог</p>
+        <div class="field">
+          <label for="lm-name">Имя</label>
+          <input id="lm-name" type="text" name="name" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="lm-contact">WhatsApp или Email</label>
+          <input id="lm-contact" type="text" name="contact" required placeholder="+971… или name@example.com">
+        </div>
+        <p class="honey"><label>Не заполняйте: <input name="company" tabindex="-1" autocomplete="off"></label></p>
+        <button type="submit" class="btn btn--primary" style="width: 100%; justify-content: center; margin-top: 12px;">Скачать каталог <span class="arrow">→</span></button>
+        <p class="lead__hint">Каталог скачали 1,247 инвесторов за последние 90 дней</p>
+      </div>
+      <div class="lead__form-success" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 36px; height: 36px;"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        <p>Спасибо!</p>
+        <p>Каталог отправил вам в WhatsApp / email. Если не пришёл за 5 минут — напишите напрямую на wa.me/971585750067</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<section class="section" id="contact">
+  <div class="container contact__grid">
+    <div class="contact__head reveal">
+      <span class="eyebrow">Связаться</span>
+      <h2>Готов обсудить <em>ваш запрос</em></h2>
+      <p>Заполните форму — отвечу в WhatsApp в течение 30 минут с персональной подборкой. Конфиденциальность с первого обращения.</p>
+      <ul class="contact__rows">
+        <li><a href="tel:+971585750067" class="contact__row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <dt>Phone</dt><dd>+971 58 575 0067</dd>
+        </a></li>
+        <li><a href="mailto:formichev.roman@rubleestate.com" class="contact__row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <dt>Email</dt><dd>formichev.roman@rubleestate.com</dd>
+        </a></li>
+        <li><a href="https://t.me/roma_insights" target="_blank" rel="noopener" class="contact__row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <dt>Telegram</dt><dd>@roma_insights</dd>
+        </a></li>
+        <li><a href="https://maps.google.com/?q=Arenco+Tower+Dubai+Media+City" target="_blank" rel="noopener" class="contact__row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <dt>Office</dt><dd>Dubai Media City · Arenco Tower</dd>
+        </a></li>
+      </ul>
+      <div class="contact__map">
+        <iframe src="https://maps.google.com/maps?q=Arenco%20Tower%20Dubai%20Media%20City&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Dubai Media City — Arenco Tower" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <form class="msform reveal" id="leadForm" name="lead" method="POST" data-netlify="true" data-netlify-honeypot="company" novalidate>
+      <input type="hidden" name="form-name" value="lead">
+      <p class="honey"><label>Не заполняйте: <input name="company" tabindex="-1" autocomplete="off"></label></p>
+
+      <div class="msform__active">
+        <div class="progress">
+          <div class="progress__row">
+            <span id="progLabel">Шаг 1 из 4</span>
+            <span id="progPercent">25%</span>
+          </div>
+          <div class="progress__bar"><div class="progress__fill" id="progFill"></div></div>
+        </div>
+
+        <fieldset class="step active" data-step="1">
+          <legend>Какая <em>цель</em>?</legend>
+          <label class="radio-card"><input type="radio" name="goal" value="investment"><span class="radio-card__inner"><span>Инвестиции (доходность от аренды или перепродажа)</span><span class="radio-card__dot"></span></span></label>
+          <label class="radio-card"><input type="radio" name="goal" value="living"><span class="radio-card__inner"><span>Для жизни / релокация семьи</span><span class="radio-card__dot"></span></span></label>
+          <label class="radio-card"><input type="radio" name="goal" value="golden_visa"><span class="radio-card__inner"><span>Golden Visa через недвижимость</span><span class="radio-card__dot"></span></span></label>
+          <label class="radio-card"><input type="radio" name="goal" value="diversification"><span class="radio-card__inner"><span>Диверсификация портфеля</span><span class="radio-card__dot"></span></span></label>
+          <label class="radio-card"><input type="radio" name="goal" value="exploring"><span class="radio-card__inner"><span>Пока изучаю рынок</span><span class="radio-card__dot"></span></span></label>
+          <p class="step__error" hidden></p>
+        </fieldset>
+
+        <fieldset class="step" data-step="2">
+          <legend>Какой <em>бюджет</em>?</legend>
+          <label class="radio-card"><input type="radio" name="budget" value="500k-1m"><span class="radio-card__inner"><span>$500K – $1M</span><span class="radio-card__dot"></span></span></label>
+          <label class="radio-card"><input type="radio" name="budget" value="1m-3m"><span class="radio-card__inner"><span>$1M – $3M</span><span class="radio-card__dot"></span></span></label>
+          <label class="radio-card"><input type="radio" name="budget" value="3m-10m"><span class="radio-card__inner"><span>$3M – $10M</span><span class="radio-card__dot"></span></span></label>
+          <label class="radio-card"><input type="radio" name="budget" value="10m+"><span class="radio-card__inner"><span>$10M+</span><span class="radio-card__dot"></span></span></label>
+          <label class="radio-card"><input type="radio" name="budget" value="exploring"><span class="radio-card__inner"><span>Пока определяюсь</span><span class="radio-card__dot"></span></span></label>
+          <p class="step__error" hidden></p>
+        </fieldset>
+
+        <fieldset class="step" data-step="3">
+          <legend>Какие <em>сроки</em>?</legend>
+          <label class="radio-card"><input type="radio" name="timeline" value="urgent"><span class="radio-card__inner"><span>Срочно (1–2 недели)</span><span class="radio-card__dot"></span></span></label>
+          <label class="radio-card"><input type="radio" name="timeline" value="month"><span class="radio-card__inner"><span>В ближайший месяц</span><span class="radio-card__dot"></span></span></label>
+          <label class="radio-card"><input type="radio" name="timeline" value="1-3-months"><span class="radio-card__inner"><span>1–3 месяца</span><span class="radio-card__dot"></span></span></label>
+          <label class="radio-card"><input type="radio" name="timeline" value="exploring"><span class="radio-card__inner"><span>Изучаю на перспективу</span><span class="radio-card__dot"></span></span></label>
+          <p class="step__error" hidden></p>
+        </fieldset>
+
+        <fieldset class="step" data-step="4">
+          <legend>Куда <em>отправить</em> подборку?</legend>
+          <div class="field">
+            <label for="ms-name">Имя</label>
+            <input id="ms-name" type="text" name="name" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label>Куда писать</label>
+            <div class="toggle-row" role="radiogroup" aria-label="Способ связи">
+              <button type="button" class="toggle-btn active" data-channel="whatsapp">WhatsApp</button>
+              <button type="button" class="toggle-btn" data-channel="telegram">Telegram</button>
+            </div>
+            <input type="hidden" name="contactType" value="whatsapp">
+            <input type="text" name="contactValue" required placeholder="+971…" id="ms-contact">
+          </div>
+          <div class="field">
+            <label for="ms-email">Email <span style="text-transform: none; letter-spacing: 0; opacity: 0.7;">(опционально)</span></label>
+            <input id="ms-email" type="email" name="email" autocomplete="email">
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" name="consent" required>
+            <span>Согласен на обработку персональных данных. Запрос обрабатывается под NDA — никто кроме Романа не увидит детали.</span>
+          </label>
+          <p class="step__error" hidden></p>
+        </fieldset>
+
+        <div class="step__nav">
+          <button type="button" class="btn-back" id="btnBack" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Назад
+          </button>
+          <button type="button" class="btn btn--primary" id="btnNext">Далее <span class="arrow">→</span></button>
+          <button type="submit" class="btn btn--primary" id="btnSubmit" hidden>Получить подборку <span class="arrow">→</span></button>
+        </div>
+      </div>
+
+      <div class="step__success" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        <h3>Спасибо.</h3>
+        <p>Я свяжусь с вами в WhatsApp в течение 30 минут с персональной подборкой. Если срочно — напишите напрямую: <a href="https://wa.me/971585750067" target="_blank" rel="noopener">wa.me/971585750067</a></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="#top" class="logo"><span>Ruble</span><em>Real Estate</em></a>
+        <p>Личный брокер премиум-недвижимости в Дубае. Buyer's agent на вашей стороне.</p>
+      </div>
+      <div class="footer__col">
+        <p class="eyebrow">Навигация</p>
+        <ul>
+          <li><a href="#about">О себе</a></li>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#portfolio">Портфолио</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="eyebrow">Контакты</p>
+        <ul>
+          <li><a href="tel:+971585750067">+971 58 575 0067</a></li>
+          <li><a href="mailto:formichev.roman@rubleestate.com">formichev.roman@rubleestate.com</a></li>
+          <li>Dubai Media City · Arenco Tower</li>
+        </ul>
+        <div class="footer__socials">
+          <a href="https://wa.me/971585750067" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.16c-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.59-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01s-.52.07-.79.37c-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.17 6.45 6.6 2.02 12.05 2.02c2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.43 9.88-9.88 9.88M20.46 3.49A11.81 11.81 0 0 0 12.05.06C5.5.06.16 5.4.16 11.95c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.49-8.42"/></svg></a>
+          <a href="https://t.me/roma_insights" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.94 0A12 12 0 1 0 24 12 12 12 0 0 0 11.94 0zm5.6 7.6c-.18 1.9-.96 6.5-1.36 8.62-.17.9-.5 1.2-.82 1.23-.7.07-1.22-.46-1.9-.9-1.06-.7-1.65-1.13-2.68-1.8-1.18-.78-.42-1.21.26-1.91.17-.18 3.25-2.97 3.3-3.23.01-.03.02-.15-.05-.21-.07-.06-.18-.04-.25-.02-.1.02-1.79 1.14-5.06 3.34-.48.33-.91.5-1.3.49-.43-.01-1.25-.24-1.87-.44-.75-.25-1.35-.38-1.3-.79.03-.22.33-.44.9-.66 3.5-1.53 5.83-2.53 7-3.02 3.33-1.39 4.02-1.63 4.47-1.63.1 0 .32.02.46.14a.5.5 0 0 1 .17.32c.02.1.04.31.03.48z"/></svg></a>
+          <a href="https://instagram.com/cologero87" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38a3.7 3.7 0 0 1 1.38-.9c.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 5.84a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 1.6a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8zm5.05-2.13a.93.93 0 1 0 0 1.86.93.93 0 0 0 0-1.86z"/></svg></a>
+          <a href="https://www.linkedin.com/in/roman-fomichev-a88a33396/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Ruble Real Estate L.L.C</span>
+      <span aria-hidden="true">·</span>
+      <span>Dubai Media City · Arenco Tower</span>
+      <span aria-hidden="true">·</span>
+      <span>RERA BRN #XXXXX</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/971585750067?text=Здравствуйте%2C%20Роман.%20Хочу%20обсудить%20покупку%20недвижимости%20в%20Дубае." target="_blank" rel="noopener" class="sticky-wa" aria-label="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.16c-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.59-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01s-.52.07-.79.37c-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.17 6.45 6.6 2.02 12.05 2.02c2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.43 9.88-9.88 9.88M20.46 3.49A11.81 11.81 0 0 0 12.05.06C5.5.06.16 5.4.16 11.95c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.49-8.42"/></svg>
+</a>
+
+<script>
+// nav scroll
+const nav = document.getElementById('nav');
+const onScroll = () => {
+  if (window.scrollY > 16) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+};
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// burger
+const burger = document.getElementById('burger');
+const navMobile = document.getElementById('navMobile');
+burger.addEventListener('click', () => {
+  const open = navMobile.classList.toggle('open');
+  burger.setAttribute('aria-expanded', String(open));
+});
+navMobile.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navMobile.classList.remove('open');
+  burger.setAttribute('aria-expanded', 'false');
+}));
+
+// reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  let i = 0;
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      setTimeout(() => el.classList.add('visible'), i * 80);
+      io.unobserve(el);
+      i++;
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -10% 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// comparison table → mobile cards
+const compareData = [
+  ['Контакт', 'Менеджер → ассистент → брокер', 'Лично Роман на WhatsApp'],
+  ['Чьи интересы', 'Комиссия от застройщика', "Buyer's agent на вашей стороне"],
+  ['Загрузка', '50–100 клиентов в работе', '5–7 одновременных сделок'],
+  ['Скорость ответа', '24–48 часов', 'До 30 минут в рабочее время'],
+  ['Конфиденциальность', 'Десятки сотрудников видят запросы', 'NDA + off-market доступ'],
+  ['Объекты', 'Только из портфеля агентства', 'Любой объект на рынке + off-market'],
+  ['После сделки', 'Передают в отдел сопровождения', 'Тот же контакт на годы'],
+];
+const compareCards = document.getElementById('compareCards');
+if (compareCards) {
+  compareData.forEach(([label, agency, roman]) => {
+    const card = document.createElement('article');
+    card.className = 'compare-card';
+    card.innerHTML = `
+      <span class="compare-card__label">${label}</span>
+      <div class="compare-card__row">
+        <span class="compare-card__title">Агентство</span>
+        <span class="compare-card__value" style="color: var(--fg-muted);">${agency}</span>
+      </div>
+      <div class="compare-card__row">
+        <span class="compare-card__title gold">Roman</span>
+        <span class="compare-card__value">${roman}</span>
+      </div>
+    `;
+    compareCards.appendChild(card);
+  });
+}
+
+// radio cards: visual checked state
+document.querySelectorAll('.radio-card input[type="radio"]').forEach((input) => {
+  input.addEventListener('change', () => {
+    const name = input.name;
+    document.querySelectorAll(`.radio-card input[name="${name}"]`).forEach(r => {
+      r.closest('.radio-card').classList.toggle('checked', r.checked);
+    });
+  });
+});
+
+// catalog form (lead magnet)
+const catalogForm = document.getElementById('catalogForm');
+if (catalogForm) {
+  catalogForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(catalogForm);
+    if ((data.get('company') || '').toString().length > 0) return; // honeypot
+    try {
+      await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString(),
+      });
+    } catch (_) {}
+    catalogForm.querySelector('.lead__form-active').hidden = true;
+    catalogForm.querySelector('.lead__form-success').hidden = false;
+  });
+}
+
+// multi-step form
+const leadForm = document.getElementById('leadForm');
+if (leadForm) {
+  let step = 1;
+  const total = 4;
+  const steps = leadForm.querySelectorAll('.step');
+  const fill = document.getElementById('progFill');
+  const lblStep = document.getElementById('progLabel');
+  const lblPct = document.getElementById('progPercent');
+  const btnBack = document.getElementById('btnBack');
+  const btnNext = document.getElementById('btnNext');
+  const btnSubmit = document.getElementById('btnSubmit');
+
+  function render() {
+    steps.forEach(s => s.classList.toggle('active', Number(s.dataset.step) === step));
+    const pct = (step / total) * 100;
+    fill.style.width = pct + '%';
+    lblStep.textContent = `Шаг ${step} из ${total}`;
+    lblPct.textContent = Math.round(pct) + '%';
+    btnBack.disabled = step === 1;
+    btnNext.hidden = step === total;
+    btnSubmit.hidden = step !== total;
+  }
+  render();
+
+  function showError(stepEl, msg) {
+    const err = stepEl.querySelector('.step__error');
+    err.textContent = msg;
+    err.hidden = false;
+  }
+  function clearError(stepEl) {
+    const err = stepEl.querySelector('.step__error');
+    if (err) { err.textContent = ''; err.hidden = true; }
+  }
+
+  function validate(n) {
+    const stepEl = leadForm.querySelector(`.step[data-step="${n}"]`);
+    clearError(stepEl);
+    if (n === 1 || n === 2 || n === 3) {
+      const name = ['goal','budget','timeline'][n-1];
+      const checked = leadForm.querySelector(`input[name="${name}"]:checked`);
+      if (!checked) { showError(stepEl, 'Выберите вариант'); return false; }
+    }
+    if (n === 4) {
+      const name = leadForm.querySelector('[name="name"]').value.trim();
+      const contact = leadForm.querySelector('[name="contactValue"]').value.trim();
+      const consent = leadForm.querySelector('[name="consent"]').checked;
+      if (name.length < 2) { showError(stepEl, 'Введите имя'); return false; }
+      if (contact.length < 5) { showError(stepEl, 'Введите контакт'); return false; }
+      if (!consent) { showError(stepEl, 'Подтвердите согласие на обработку данных'); return false; }
+    }
+    return true;
+  }
+
+  btnNext.addEventListener('click', () => {
+    if (!validate(step)) return;
+    step = Math.min(step + 1, total);
+    render();
+  });
+  btnBack.addEventListener('click', () => {
+    step = Math.max(step - 1, 1);
+    render();
+  });
+
+  // toggle whatsapp/telegram
+  document.querySelectorAll('.toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const channel = btn.dataset.channel;
+      leadForm.querySelector('[name="contactType"]').value = channel;
+      const ph = leadForm.querySelector('[name="contactValue"]');
+      ph.placeholder = channel === 'whatsapp' ? '+971…' : '@username';
+    });
+  });
+
+  leadForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validate(4)) return;
+    const data = new FormData(leadForm);
+    if ((data.get('company') || '').toString().length > 0) return;
+    try {
+      await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString(),
+      });
+    } catch (_) {}
+    leadForm.querySelector('.msform__active').hidden = true;
+    leadForm.querySelector('.step__success').hidden = false;
+  });
+}
+</script>
+</body>
+</html>
